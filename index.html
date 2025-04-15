@@ -8,8 +8,25 @@
 </head>
 <body>
     <div id="app">
-        <h1>Memory Palace</h1>
-        <p>Build your memory palace to remember anything</p>
+        <header>
+            <h1>Memory Palace</h1>
+            <p>Build your memory palace to remember anything</p>
+        </header>
+
+        <main>
+            <section id="palace-builder">
+                <h2>Create New Room</h2>
+                <form id="room-form">
+                    <input type="text" id="room-name" placeholder="Room name (e.g., Kitchen, Library)" required>
+                    <button type="submit">Add Room</button>
+                </form>
+            </section>
+
+            <section id="rooms-container">
+                <h2>Your Rooms</h2>
+                <div id="rooms-list"></div>
+            </section>
+        </main>
     </div>
     <script src="app.js"></script>
 </body>
