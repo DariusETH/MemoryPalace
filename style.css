@@ -91,3 +91,63 @@ button:hover {
 .room-card button:hover {
     background: #c82333;
 }
+
+#item-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 30px 0;
+    padding: 25px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+#item-form input {
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.memory-item {
+    background: #fff;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    border-left: 4px solid #28a745;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.item-content strong {
+    display: block;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.item-content p {
+    margin: 0;
+    color: #666;
+    font-style: italic;
+}
+
+.delete-btn {
+    background: #dc3545 !important;
+    margin-left: 10px;
+}
+
+.delete-btn:hover {
+    background: #c82333 !important;
+}
+
+#back-to-rooms {
+    background: #6c757d;
+    margin-bottom: 20px;
+}
+
+#back-to-rooms:hover {
+    background: #545b62;
+}
