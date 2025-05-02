@@ -10,6 +10,7 @@ class MemoryPalace {
         this.bindEvents();
         this.loadRooms();
         this.renderRooms();
+        this.updateStats();
     }
 
     bindEvents() {
@@ -29,6 +30,11 @@ class MemoryPalace {
         backBtn.addEventListener('click', () => {
             this.showRooms();
         });
+
+        const searchInput = document.getElementById('search-input');
+        searchInput.addEventListener('input', (e) => {
+            this.searchRooms(e.target.value);
+        });
     }
 
     addRoom() {
@@ -45,6 +51,7 @@ class MemoryPalace {
             this.rooms.push(room);
             this.saveRooms();
             this.renderRooms();
+            this.updateStats();
             roomNameInput.value = '';
         }
     }
@@ -112,7 +119,7 @@ class MemoryPalace {
                 room.items.push(item);
                 this.saveRooms();
                 this.renderMemoryItems();
-                this.renderRooms();
+                this.updateStats();
 
                 textInput.value = '';
                 locationInput.value = '';
@@ -147,7 +154,7 @@ class MemoryPalace {
             room.items = room.items.filter(item => item.id !== itemId);
             this.saveRooms();
             this.renderMemoryItems();
-            this.renderRooms();
+            this.updateStats();
         }
     }
 
@@ -155,6 +162,7 @@ class MemoryPalace {
         this.rooms = this.rooms.filter(room => room.id !== id);
         this.saveRooms();
         this.renderRooms();
+        this.updateStats();
     }
 
     saveRooms() {
@@ -166,6 +174,70 @@ class MemoryPalace {
         if (saved) {
             this.rooms = JSON.parse(saved);
         }
+    }
+
+    updateStats() {
+        const totalRooms = this.rooms.length;
+        const totalItems = this.rooms.reduce((sum, room) => sum + room.items.length, 0);
+
+        document.getElementById('total-rooms').textContent = `${totalRooms} Room${totalRooms !== 1 ? 's' : ''}`;
+        document.getElementById('total-items').textContent = `${totalItems} Item${totalItems !== 1 ? 's' : ''}`;
+    }
+
+    searchRooms(query) {
+        if (!query.trim()) {
+            this.renderRooms();
+            return;
+        }
+
+        const filtered = this.rooms.filter(room => {
+            const roomMatch = room.name.toLowerCase().includes(query.toLowerCase());
+            const itemMatch = room.items.some(item =>
+                item.text.toLowerCase().includes(query.toLowerCase()) ||
+                item.location.toLowerCase().includes(query.toLowerCase())
+            );
+            return roomMatch || itemMatch;
+        });
+
+        this.renderFilteredRooms(filtered, query);
+    }
+
+    renderFilteredRooms(filteredRooms, query) {
+        const roomsList = document.getElementById('rooms-list');
+        roomsList.innerHTML = '';
+
+        if (filteredRooms.length === 0) {
+            roomsList.innerHTML = '<p class="no-results">No matching rooms or items found.</p>';
+            return;
+        }
+
+        filteredRooms.forEach(room => {
+            const roomDiv = document.createElement('div');
+            roomDiv.className = 'room-card';
+
+            const matchingItems = room.items.filter(item =>
+                item.text.toLowerCase().includes(query.toLowerCase()) ||
+                item.location.toLowerCase().includes(query.toLowerCase())
+            );
+
+            roomDiv.innerHTML = `
+                <div>
+                    <h3>${this.highlightMatch(room.name, query)}</h3>
+                    <p>Items: ${room.items.length} ${matchingItems.length > 0 ? `(${matchingItems.length} matching)` : ''}</p>
+                </div>
+                <div>
+                    <button onclick="palace.enterRoom(${room.id})">Enter</button>
+                    <button onclick="palace.deleteRoom(${room.id})" class="delete-btn">Delete</button>
+                </div>
+            `;
+            roomsList.appendChild(roomDiv);
+        });
+    }
+
+    highlightMatch(text, query) {
+        if (!query) return text;
+        const regex = new RegExp(`(${query})`, 'gi');
+        return text.replace(regex, '<mark>$1</mark>');
     }
 }
 

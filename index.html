@@ -11,6 +11,10 @@
         <header>
             <h1>Memory Palace</h1>
             <p>Build your memory palace to remember anything</p>
+            <div id="stats">
+                <span id="total-rooms">0 Rooms</span>
+                <span id="total-items">0 Items</span>
+            </div>
         </header>
 
         <main>
@@ -23,7 +27,10 @@
             </section>
 
             <section id="rooms-container">
-                <h2>Your Rooms</h2>
+                <div class="section-header">
+                    <h2>Your Rooms</h2>
+                    <input type="text" id="search-input" placeholder="Search rooms and items..." />
+                </div>
                 <div id="rooms-list"></div>
             </section>
 
